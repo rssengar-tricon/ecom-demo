@@ -1,0 +1,158 @@
+.App {
+  margin-left: 20px;
+  margin-right: 20px;
+  text-align: left;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+nav {
+  background: #ffffff;
+  border-bottom: 2px solid #e5e7eb;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+nav > ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  background: #ffffff;
+  max-width: 1240px;
+  margin: 0 auto;
+  border-radius: 0;
+}
+
+nav > ul > li {
+  position: relative;
+  flex: none;
+}
+
+nav > ul > li a {
+  display: block;
+  color: #374151;
+  text-align: center;
+  padding: 18px 32px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  transition: all 0.2s ease-in-out;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}
+
+nav > ul > li a:hover {
+  color: #1f2937;
+  background-color: #f9fafb;
+  border-bottom-color: #6b7280;
+}
+
+.active {
+  color: #2563eb !important;
+  background-color: #eff6ff !important;
+  border-bottom-color: #2563eb !important;
+  font-weight: 700;
+}
+
+nav > ul > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 25%;
+  height: 50%;
+  width: 1px;
+  background: #e5e7eb;
+}
+
+/* Focus states for accessibility */
+nav > ul > li a:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+  background-color: #eff6ff;
+}
+
+@media (max-width: 768px) {
+  nav > ul {
+    flex-direction: column;
+    box-shadow: none;
+  }
+  
+  nav > ul > li {
+    width: 100%;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  
+  nav > ul > li:last-child {
+    border-bottom: none;
+  }
+  
+  nav > ul > li a {
+    text-align: left;
+    padding: 16px 24px;
+    border-bottom: none;
+    border-left: 3px solid transparent;
+  }
+  
+  nav > ul > li a:hover {
+    border-left-color: #6b7280;
+    border-bottom-color: transparent;
+  }
+  
+  .active {
+    border-left-color: #2563eb !important;
+    border-bottom-color: transparent !important;
+  }
+  
+  nav > ul > li:not(:last-child)::after {
+    display: none;
+  }
+}
+
+.heading {
+  font-weight: bold;
+}
+
+hr {
+  border-top: 1px solid black;
+}
+
+/*
+.row {
+  border-top: 1px solid black;
+  #border-bottom: 1px solid black;
+}
+
+.col {
+  border-left: 1px solid black;
+  border-right: 1px solid black;
+}
+*/
+
+.small {
+  font-size: small;
+}

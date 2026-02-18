@@ -1,0 +1,3 @@
+export const STRIPE_PLATFORM_FEE_PERCENTAGE = 0.10;
+export const STRIPE_USD_TO_GBP_RATE = 0.79;
+export const STRIPE_PLATFORM_CURRENCY = 'gbp';

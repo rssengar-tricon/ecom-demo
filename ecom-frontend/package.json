@@ -1,0 +1,79 @@
+{
+  "name": "ct-react-test",
+  "version": "0.1.2",
+  "private": true,
+  "dependencies": {
+    "@commercetools/platform-sdk": "7.12.0",
+    "@commercetools/sdk-auth": "4.0.1",
+    "@commercetools/sdk-client-v2": "2.5.0",
+    "@fontsource/aleo": "^5.2.7",
+    "@fontsource/noto-sans": "^5.2.10",
+    "@okta/okta-auth-js": "7.8.0",
+    "@okta/okta-react": "6.9.0",
+    "@stripe/react-stripe-js": "^5.4.1",
+    "@stripe/stripe-js": "^8.6.1",
+    "bootstrap": "5.3.3",
+    "cors": "^2.8.5",
+    "cross-env": "^10.1.0",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "flag-icons": "^7.5.0",
+    "i18n-iso-countries": "^7.14.0",
+    "jwt-decode": "^4.0.0",
+    "libphonenumber-js": "^1.12.36",
+    "node-fetch": "^3.3.2",
+    "react": "18.3.1",
+    "react-bootstrap": "2.10.4",
+    "react-dom": "18.3.1",
+    "react-responsive": "^10.0.1",
+    "react-router-dom": "6.26.1",
+    "react-scripts": "^5.0.1",
+    "xxhashjs": "^0.2.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.28.5",
+    "@babel/preset-env": "^7.28.5",
+    "@babel/preset-react": "^7.28.5",
+    "@babel/preset-typescript": "^7.28.5",
+    "@storybook/addon-essentials": "8.6.15",
+    "@storybook/addon-interactions": "8.6.15",
+    "@storybook/addon-links": "8.6.15",
+    "@storybook/react": "8.6.15",
+    "@storybook/react-webpack5": "8.6.15",
+    "@storybook/testing-library": "^0.2.1",
+    "@types/node": "^25.0.3",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "autoprefixer": "^10.4.23",
+    "babel-loader": "^10.0.0",
+    "concurrently": "^8.2.2",
+    "postcss": "^8.5.6",
+    "postcss-loader": "^8.2.0",
+    "react-docgen": "^8.0.2",
+    "react-docgen-typescript": "^2.4.0",
+    "storybook": "8.6.15",
+    "tailwindcss": "^3.4.19",
+    "typescript": "4.9.5"
+  },
+  "scripts": {
+    "start": "cross-env PORT=3001 react-scripts start",
+    "build": "react-scripts build",
+    "dev": "cross-env PORT=3001 react-scripts start",
+    "setup": "npm install",
+    "setup:stripe": "node scripts/setup-stripe-custom-type.js",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}

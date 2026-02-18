@@ -1,0 +1,134 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="x-apple-disable-message-reformatting" />
+  <title>{{senderName}} has shared a basket with you</title>
+  <!--[if mso]>
+  <style type="text/css">
+    body, table, td {font-family: Arial, sans-serif !important;}
+  </style>
+  <![endif]-->
+</head>
+<body style="margin: 0; padding: 0; background-color: #f5f5f5;">
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #f5f5f5;">
+    <tr>
+      <td style="padding: 20px 0;">
+        <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="600" style="margin: 0 auto; background-color: #ffffff; max-width: 600px;">
+          <!-- Content Area -->
+          <tr>
+            <td style="padding: 40px 30px 30px 30px;">
+              <!-- Header -->
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                <tr>
+                  <td style="text-align: center; padding-bottom: 25px;">
+                    <h2 style="color: #1a1a1a; font-size: 18px; font-weight: 600; margin: 0; line-height: 1.4; font-family: Arial, sans-serif;">
+                      {{senderName}} has shared a basket with you
+                    </h2>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Greeting -->
+              <p style="color: #344054; font-size: 14px; margin: 0 0 20px 0; line-height: 1.5; font-family: Arial, sans-serif;">
+                Hi, {{recipientName}}
+              </p>
+
+              <!-- Introduction -->
+              <p style="color: #344054; font-size: 14px; margin: 0 0 20px 0; line-height: 1.5; font-family: Arial, sans-serif;">
+                I'd like to attend this event. Please take a look at my basket and the event website in the link below.
+              </p>
+
+              <!-- Message from sender -->
+              {{#if message}}
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                <tr>
+                  <td style="padding-bottom: 25px;">
+                    <p style="color: #344054; font-size: 14px; line-height: 1.6; margin: 0; white-space: pre-wrap; font-family: Arial, sans-serif;">{{message}}</p>
+                  </td>
+                </tr>
+              </table>
+              {{/if}}
+
+              <!-- View Basket Button -->
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                <tr>
+                  <td style="padding: 35px 0 40px 0;" align="center">
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0">
+                      <tr>
+                        <td style="background-color: #000000; border-radius: 6px;">
+                          <a href="{{{shareUrl}}}" target="_blank" style="display: block; color: #ffffff; text-decoration: none; padding: 16px 48px; font-size: 14px; font-weight: 600; letter-spacing: 0.3px; font-family: Arial, sans-serif;">View basket</a>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- Additional Info -->
+              <p style="color: #667085; font-size: 13px; line-height: 1.6; margin: 0 0 10px 0; font-family: Arial, sans-serif;">
+                You can customize the order from this basket or make changes before completing checkout.
+              </p>
+              <p style="color: #667085; font-size: 13px; line-height: 1.6; margin: 0 0 30px 0; font-family: Arial, sans-serif;">
+                If you need assistance, please contact our support team.
+              </p>
+
+              <!-- Sender Sign-off -->
+              <p style="color: #667085; font-size: 13px; margin: 0 0 20px 0; line-height: 1.5; font-family: Arial, sans-serif;">
+                Best regards,<br>
+                The Informa Team
+              </p>
+
+              <!-- Expiration Notice -->
+              <p style="color: #98a2b3; font-size: 12px; margin: 0; font-family: Arial, sans-serif;">
+                This link will expire in 30 days.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Privacy Statement Footer -->
+          <tr>
+            <td style="background-color: #1a1d29; padding: 30px 30px 25px 30px;">
+              <h3 style="color: #ffffff; font-size: 14px; font-weight: 600; margin: 0 0 15px 0; text-align: center; font-family: Arial, sans-serif;">
+                Privacy Statement
+              </h3>
+              
+              <p style="color: #d1d5db; font-size: 11px; margin: 0 0 8px 0; text-align: center; line-height: 1.4; font-family: Arial, sans-serif;">
+                5 Howick Pl, Greater, London SW1P 1WG, United Kingdom
+              </p>
+              
+              <p style="color: #98a2b3; font-size: 10px; margin: 0; text-align: center; line-height: 1.5; font-family: Arial, sans-serif;">
+                Copyright © Informa Plc, 2025. All rights reserved.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Legal Footer Links -->
+          <tr>
+            <td style="background-color: #f9fafb; padding: 20px 30px; border-top: 1px solid #e5e7eb;">
+              <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                <tr>
+                  <td style="text-align: center; padding-bottom: 10px;">
+                    <a href="#" style="color: #667085; font-size: 11px; text-decoration: none; font-family: Arial, sans-serif;">Privacy</a>
+                    <span style="color: #d1d5db; padding: 0 8px;">|</span>
+                    <a href="#" style="color: #667085; font-size: 11px; text-decoration: none; font-family: Arial, sans-serif;">Terms</a>
+                    <span style="color: #d1d5db; padding: 0 8px;">|</span>
+                    <a href="#" style="color: #667085; font-size: 11px; text-decoration: none; font-family: Arial, sans-serif;">CCPA: Do not sell my personal info</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="text-align: center; color: #98a2b3; font-size: 10px; line-height: 1.5; font-family: Arial, sans-serif;">
+                    Copyright © 2025 Informa Limited. Registered in England & Wales with number 01835199,<br>
+                    registered office 5 Howick Place, London, SW1P 1WG.
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

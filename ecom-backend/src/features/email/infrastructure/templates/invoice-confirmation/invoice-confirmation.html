@@ -1,0 +1,131 @@
+<!-- eslint-disable -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Booking Confirmation</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif; background-color: #F9FAFB;">
+    <div style="background-color: #F9FAFB; padding: 48px 20px;">
+        <div style="max-width: 720px; margin: 0 auto;">
+            
+            <!-- Success Icon -->
+            <div style="margin-bottom: 32px; padding: 16px; background-color: #F2F4F7; border-radius: 50%; width: fit-content;">
+                <img src="{{getIconUrl 'invoice-confirmation' 'tick'}}" alt="Success" style="width: 24px; height: 24px; display: block;" />
+            </div>
+
+            <!-- Title -->
+            <h1 style="font-size: 36px; font-weight: 600; color: #101828; margin: 0 0 8px 0; line-height: 1.2;">
+                Thank You! Your Booking is Reserved.
+            </h1>
+            <p style="color: #667085; font-size: 16px; margin: 0 0 32px 0; line-height: 1.5;">
+                Your order number is {{orderNumber}}
+            </p>
+
+            <!-- Payment Pending Message -->
+            <div style="color: #667085; font-size: 16px; line-height: 1.5; margin-bottom: 40px;">
+                <p style="font-size: 16px; font-weight: 600; color: #182230; margin: 0 0 8px 0;">Payment Pending: Action Required</p>
+                <p style="margin: 0 0 16px 0;">We've received your order and it's currently being reviewed by our team. Once approved, you'll receive a confirmation email and invoice.</p>
+                <p style="margin: 0;">You'll then have {{paymentDueDuration}} to complete payment before your tickets are released.</p>
+            </div>
+
+            <!-- Next Steps -->
+            <h3 style="font-size: 16px; font-weight: 600; color: #182230; margin: 0 0 24px 0; line-height: 1.5;">Next steps:</h3>
+
+            <div style="border-top: 1px solid #E5E7EB;">
+                {{#each nextSteps}}
+                {{#unless @last}}
+                <div style="display: flex; gap: 16px; padding: 24px 0; border-bottom: 1px solid #E5E7EB;">
+                {{else}}
+                <div style="display: flex; gap: 16px; padding: 24px 0;">
+                {{/unless}}
+                    <div style="flex-shrink: 0; width: 40px; height: 40px; background-color: #F3F4F6; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <img src="{{getIconUrl 'invoice-confirmation' 'file'}}" alt="{{title}}" style="width: 20px; height: 20px; display: block;" />
+                    </div>
+                    <div style="flex: 1;">
+                        <div style="font-size: 12px; font-weight: 500; color: #000F1A; line-height: 1.5; margin-bottom: 4px;">{{title}}</div>
+                        <div style="font-size: 14px; color: #667085; line-height: 1.5;">
+                            {{{description}}}
+                            {{#if (or (contains title "verification") (contains description "sent to"))}}
+                                <span style="color: #111827;">{{../customerEmail}}</span>
+                            {{/if}}
+                        </div>
+                    </div>
+                </div>
+                {{/each}}
+            </div>
+
+            <!-- Booking Summary -->
+            <h3 style="font-size: 16px; font-weight: 600; color: #182230; margin: 40px 0 16px 0; line-height: 1.5;">Your booking:</h3>
+
+            {{#if products}}
+                {{#each products}}
+                <div style="background-color: #FFFFFF; border: 1px solid #D0D5DD; border-radius: 8px; padding: 24px; margin-bottom: 24px; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);">
+                    
+                    <!-- Date and Location -->
+                    {{#if (or date location)}}
+                    <div style="font-size: 12px; color: #667085; line-height: 1.5; margin-bottom: 4px;">
+                        {{#if date}}{{date}}{{/if}}
+                        {{#if (and date location)}} • {{/if}}
+                        {{#if location}}{{location}}{{/if}}
+                    </div>
+                    {{/if}}
+
+                    <!-- Product Name -->
+                    {{#if name}}
+                    <h4 style="font-size: 20px; font-weight: 600; color: #030407; margin: 0 0 12px 0; line-height: 1.2;">
+                        {{name}}
+                    </h4>
+                    {{/if}}
+
+                    <!-- Pass Count, Add-ons, and Price -->
+                    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;">
+                        <div style="display: flex; align-items: center; gap: 24px;">
+                            <!-- Pass Count -->
+                            <div style="display: flex; align-items: center; gap: 4px;">
+                                <img src="{{getIconUrl 'invoice-confirmation' 'pass'}}" alt="" style="width: 20px; height: 20px; flex-shrink: 0;" />
+                                <span style="font-size: 18px; font-weight: 600; color: #101828; white-space: nowrap;">
+                                    {{quantity}} Pass{{#if (gt quantity 1)}}es{{/if}}
+                                </span>
+                            </div>
+                            <!-- Add-ons -->
+                            {{#if (gt addOnsCount 0)}}
+                            <div style="display: flex; align-items: center; gap: 4px;">
+                                <img src="{{getIconUrl 'invoice-confirmation' 'addons'}}" alt="" style="width: 20px; height: 20px; flex-shrink: 0;" />
+                                <span style="font-size: 18px; font-weight: 600; color: #101828; white-space: nowrap;">{{addOnsCount}} Add ons</span>
+                            </div>
+                            {{/if}}
+                        </div>
+                        <!-- Price -->
+                        <div style="text-align: right;">
+                            {{#if (and originalPrice (gt originalPrice price))}}
+                            <div style="font-size: 12px; color: #667085; text-decoration: line-through; margin-bottom: 4px;">
+                                {{formatPrice originalPrice ../currencyCode}}
+                            </div>
+                            {{/if}}
+                            <div style="font-size: 18px; font-weight: 600; color: #030407;">
+                                {{formatPrice price ../currencyCode}}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {{/each}}
+
+                <!-- <p style="font-size: 16px; font-weight: 600; color: #182230; line-height: 1.5; margin: 0;">
+                    Please note that confirmation can take up to 3-5 business days after payment is sent, depending on transfer and review times. We will send a final confirmation email once payment is cleared.
+                </p> -->
+                
+                <p style="font-size: 16px; font-weight: 400; color: #667085; line-height: 24px; margin: 16px 0 0 0;">
+                    Need help? Contact our support team at support@email.com.
+                </p>
+            {{else}}
+                <div style="background-color: #FFFFFF; border: 1px solid #D1D5DB; border-radius: 8px; padding: 24px; text-align: center; color: #6B7280;">
+                    No booking details available.
+                </div>
+            {{/if}}
+
+        </div>
+    </div>
+</body>
+</html>
