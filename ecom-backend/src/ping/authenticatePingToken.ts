@@ -6,17 +6,37 @@ interface AuthenticatedRequest extends Request {
   user?: any;
 }
 
+// Paths relative to app.use("/api", ...) mount
+const PUBLIC_AUTH_PATHS = ['/login', '/callback', '/test-login'];
+
 export async function authenticatePingToken(req: AuthenticatedRequest, res: Response, next: NextFunction) {
   // Allow OPTIONS requests for CORS preflight
   if (req.method === 'OPTIONS') {
     return res.status(204).send();
   }
 
-  const authHeader = req.headers.authorization;
-  if (!authHeader || !authHeader.startsWith('Bearer ')) {
-    return res.status(401).json({ error: 'Missing or invalid Authorization header' });
+  // Allow unauthenticated access to login and callback (Ping redirects here)
+  if (PUBLIC_AUTH_PATHS.some((p) => req.path === p)) {
+    return next();
   }
-  const token = authHeader.split(' ')[1];
+
+  // Accept token from cookie (backend login flow) or Authorization header (legacy/client)
+  const tokenFromCookie = req.cookies?.auth_token;
+  const authHeader = req.headers.authorization;
+  const tokenFromHeader = authHeader?.startsWith('Bearer ') ? authHeader.split(' ')[1] : undefined;
+  const token = tokenFromCookie || tokenFromHeader;
+
+  if (!token) {
+    return res.status(401).json({ error: 'Missing or invalid Authorization header or auth_token cookie' });
+  }
+
+  // E2E bypass: accept magic token when E2E_AUTH_BYPASS=1 (no Ping introspect)
+  if (process.env.E2E_AUTH_BYPASS === '1' && token === process.env.E2E_TEST_TOKEN) {
+    const email = process.env.E2E_TEST_USER_EMAIL || 'e2e@test.example';
+    req.user = { email, sub: 'e2e-test', scope: process.env.PING_SCOPE || '', 'https://informa.com/jwt/claims': { role: 'user' } };
+    return next();
+  }
+
   try {
     const config = getPingConfig();
     const basicAuth = Buffer.from(`${config.clientId}:${config.clientSecret}`).toString('base64');

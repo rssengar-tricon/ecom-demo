@@ -819,6 +819,10 @@ export class CommercetoolsCartRepository extends BaseCommercetoolsRepository imp
     if (req?.body?.anonymousId) createCartPayload.anonymousId = req.body.anonymousId;
     if (email) createCartPayload.customerEmail = email;
     if (req?.body?.priceMode) createCartPayload.priceMode = req.body.priceMode;
+    const deleteDays = parseInt(process.env.CART_DELETE_DAYS_AFTER_LAST_MODIFICATION ?? "365", 10);
+    if (!Number.isNaN(deleteDays) && deleteDays >= 0) {
+      createCartPayload.deleteDaysAfterLastModification = deleteDays;
+    }
 
     const cartResponse = await axios.post(
       `${config.apiUrl}/${config.projectKey}/carts`,

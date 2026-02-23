@@ -72,21 +72,24 @@ export const resolveCartOnLogin = async () => {
 
     if (!res.ok) {
       console.warn('Backend merge returned:', res.status);
-    } else {
-      const mergedCart = await res.json();
-      if (mergedCart && mergedCart.id) {
-        sessionStorage.setItem('cartId', mergedCart.id);
-        localStorage.setItem('cartId', mergedCart.id);
-        emitCartUpdate(mergedCart);
-      }
+      sessionStorage.setItem('cartResolved', 'true');
+      return null;
     }
 
+    const mergedCart = await res.json();
+    if (mergedCart && mergedCart.id) {
+      sessionStorage.setItem('cartId', mergedCart.id);
+      localStorage.setItem('cartId', mergedCart.id);
+      emitCartUpdate(mergedCart);
+    }
     sessionStorage.setItem('cartResolved', 'true');
-    return null;
+    return mergedCart || null;
   } catch (error) {
     console.error('Error resolving cart on login:', error);
     sessionStorage.setItem('cartResolved', 'true');
     return null;
+  } finally {
+    isResolving = false;
   }
 };
 

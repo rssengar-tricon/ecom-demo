@@ -89,6 +89,7 @@ const CheckoutPage = () => {
     setClientSecret,
     setPiId,
     setDiscountError,
+    showToast: showSuccess,
   });
 
   const setLoading = setInternalLoading;

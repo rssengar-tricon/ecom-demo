@@ -19,6 +19,24 @@ const normalizeBoolean = (value: unknown): boolean => {
 export class AuthController {
   constructor(private loginUseCase: LoginUseCase) {}
 
+  /** E2E only: set auth cookie and redirect to frontend (no Ping). Requires E2E_AUTH_BYPASS=1 and E2E_TEST_TOKEN set. */
+  testLogin = (req: Request, res: Response): void => {
+    if (process.env.E2E_AUTH_BYPASS !== '1' || !process.env.E2E_TEST_TOKEN) {
+      res.status(404).json({ error: 'Not available' });
+      return;
+    }
+    const returnUrl = normalize(req.query?.returnUrl) || (process.env.FRONTEND_URL ?? 'http://localhost:3001');
+    const frontendBase = process.env.FRONTEND_URL ?? 'http://localhost:3001';
+    const target = returnUrl.startsWith('http') ? returnUrl : `${frontendBase}${returnUrl.startsWith('/') ? '' : '/'}${returnUrl}`;
+    res.cookie('auth_token', process.env.E2E_TEST_TOKEN, {
+      httpOnly: true,
+      secure: false,
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+      sameSite: 'lax',
+    });
+    res.redirect(target);
+  };
+
   login = (req: Request, res: Response): void => {
     try {
       const returnUrl = normalize(req.query?.returnUrl);
@@ -149,8 +167,8 @@ export class AuthController {
   private clearAllCookies(res: Response): void {
     res.clearCookie("auth_token", { path: "/" });
     res.clearCookie("refresh_token", { path: "/" });
-    res.clearCookie("cartId", { path: "/" });
     res.clearCookie("productCache", { path: "/" });
     res.clearCookie(PAYMENT_METADATA_STORE_STRIPE_MAPPING, { path: "/" });
+    // Do not clear cartId so cart persists across logout and login
   }
 }

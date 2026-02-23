@@ -29,9 +29,9 @@ describe("Routes smoke tests", () => {
       expect(res.status).toBe(401);
     });
 
-    it("GET /api/cart returns 401 when Authorization header is missing", async () => {
+    it("GET /api/cart without auth returns 400 (cart is public; cartId or email required)", async () => {
       const res = await request(app).get("/api/cart");
-      expect(res.status).toBe(401);
+      expect(res.status).toBe(400);
     });
 
     it("GET /api/products returns 401 when Authorization header is missing", async () => {

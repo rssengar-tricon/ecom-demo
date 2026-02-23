@@ -24,6 +24,7 @@ export async function get(path, searchParams = {}) {
   });
   const res = await fetch(url.toString(), {
     method: 'GET',
+    credentials: 'include',
     headers: await getAuthHeaders(),
   });
   return res;
@@ -38,6 +39,7 @@ export async function post(path, body = undefined) {
   const url = `${getBaseUrl()}${path}`;
   const res = await fetch(url, {
     method: 'POST',
+    credentials: 'include',
     headers: await getAuthHeaders(),
     body: body != null ? JSON.stringify(body) : undefined,
   });
@@ -53,6 +55,7 @@ export async function put(path, body = undefined) {
   const url = `${getBaseUrl()}${path}`;
   const res = await fetch(url, {
     method: 'PUT',
+    credentials: 'include',
     headers: await getAuthHeaders(),
     body: body != null ? JSON.stringify(body) : undefined,
   });

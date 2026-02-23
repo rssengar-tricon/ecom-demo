@@ -12,8 +12,9 @@ import { getCart, updateCart } from '../../util/cartUtil';
  * @param {Function} [options.setClientSecret] - called when payment intent should be reset (e.g. invalid discount)
  * @param {Function} [options.setPiId] - called when payment intent should be reset
  * @param {Function} [options.setDiscountError] - called when discount error message should be set
+ * @param {Function} [options.showToast] - show toast (e.g. when basket is empty on checkout)
  */
-export function useCheckoutCart({ navigate, eventKey, setClientSecret, setPiId, setDiscountError }) {
+export function useCheckoutCart({ navigate, eventKey, setClientSecret, setPiId, setDiscountError, showToast }) {
   const [cart, setCart] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -32,7 +33,8 @@ export function useCheckoutCart({ navigate, eventKey, setClientSecret, setPiId, 
           return loadCart(1);
         }
 
-        navigate(`/${eventKey}`);
+        if (showToast) showToast('Your basket has changed');
+        navigate(`/${eventKey}/cart`, { replace: true });
         return;
       }
 
@@ -98,7 +100,7 @@ export function useCheckoutCart({ navigate, eventKey, setClientSecret, setPiId, 
     } finally {
       setLoading(false);
     }
-  }, [eventKey, navigate, setClientSecret, setPiId, setDiscountError]);
+  }, [eventKey, navigate, setClientSecret, setPiId, setDiscountError, showToast]);
 
   const validateCartDiscounts = useCallback(async () => {
     try {

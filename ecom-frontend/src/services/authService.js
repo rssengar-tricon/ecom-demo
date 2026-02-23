@@ -21,26 +21,15 @@ class AuthService {
   }
 
   /**
-   * Generates PING Identity Login URL with PKCE
+   * Returns backend login URL so that login goes through backend (Ping → backend callback → sets auth_token cookie → redirects to frontend).
+   * returnUrl is where the backend will redirect after login (frontend /callback).
    */
   async getLoginUrl() {
-    try {
-      this.codeVerifier = generateCodeVerifier();
-      // Store verifier for callback
-      sessionStorage.setItem('ping_code_verifier', this.codeVerifier);
-
-      const authParams = new URLSearchParams({
-        client_id: pingConfig.clientId,
-        response_type: 'code',
-        scope: pingConfig.scopes, // Adjust scope as needed
-        redirect_uri: pingConfig.redirectUri,
-        prompt: 'login'
-      });
-
-      return `${pingConfig.authorizationEndpoint}?${authParams.toString()}`;
-    } catch (error) {
-      throw new Error(`Failed to generate auth URL: ${error.message}`);
-    }
+    const baseUrl = process.env.REACT_APP_BACKEND_API_URL ||
+      process.env.REACT_APP_PAYMENT_API_URL ||
+      'http://localhost:3002';
+    const returnUrl = (process.env.REACT_APP_FRONTEND_URL || window.location.origin) + '/callback';
+    return `${baseUrl}/api/login?returnUrl=${encodeURIComponent(returnUrl)}`;
   }
 
   /**
@@ -123,12 +112,15 @@ class AuthService {
   }
 
   /**
-   * Checks if User is Authenticated
+   * Checks if User is Authenticated.
+   * True if we have ping_access_token (frontend flow) or ping_user_info/ping_email (backend login flow).
    */
   isAuthenticated() {
     const token = localStorage.getItem('ping_access_token');
+    const userInfo = localStorage.getItem('ping_user_info');
+    const email = localStorage.getItem('ping_email');
+    if (userInfo || email) return true;
     if (!token) return false;
-
     const expiresAt = localStorage.getItem('ping_expires_at');
     if (expiresAt && new Date().getTime() > parseInt(expiresAt)) {
       this.clearSession();
@@ -232,30 +224,17 @@ class AuthService {
   }
 
   /**
-   * Clears all auth data from storage and resets cart state
-   * This prevents cart duplication when the same user logs out and back in
+   * Clears auth data from storage. Cart (cartId) and anonymous cart cookie are kept
+   * so that cart persists across logout and login for the same user.
    */
   clearSession() {
-    // Clear Ping authentication data
     Object.keys(localStorage).forEach(key => {
       if (key.startsWith('ping_')) {
         localStorage.removeItem(key);
       }
     });
     sessionStorage.removeItem('ping_code_verifier');
-
-    // Clear cart data on logout to prevent cart persistence across user sessions
-    localStorage.removeItem('cartId');
-    sessionStorage.removeItem('cartId');
     sessionStorage.removeItem('cartResolved');
-
-    // CRITICAL: Clear anonymous cart ID cookie to prevent the same cart from being
-    // found twice (once by customerEmail, once by anonymousId) during login merge,
-    // which causes cart item quantities to double
-    document.cookie = 'anonymousCartId=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; SameSite=Lax';
-
-    // Clear any post-login redirects
-
     localStorage.removeItem('postLoginRedirect');
   }
 

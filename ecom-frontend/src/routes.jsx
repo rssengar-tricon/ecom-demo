@@ -20,6 +20,7 @@ export default function AppRoutes() {
   return (
     <Routes>
       <Route path="/ping-callback" element={<PingCallback />} />
+      <Route path="/callback" element={<PingCallback />} />
 
       <Route path="/shared-basket/:shareToken" element={<SharedBasketPage />} />
 

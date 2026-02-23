@@ -3,6 +3,9 @@
  * Use these instead of string literals for all backend routes.
  */
 
+// Auth (backend login flow)
+export const AUTH_ME = '/api/me';
+
 // Cart
 export const CART = '/api/cart';
 export const CART_ADD = '/api/cart/add';

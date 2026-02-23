@@ -34,6 +34,14 @@ export class PingAuthRepository implements AuthRepository {
   }
 
   getUserInfo(accessToken: string): any {
+    if (process.env.E2E_AUTH_BYPASS === '1' && accessToken === process.env.E2E_TEST_TOKEN) {
+      return {
+        email: process.env.E2E_TEST_USER_EMAIL || 'e2e@test.example',
+        name: 'E2E User',
+        given_name: 'E2E',
+        family_name: 'User',
+      };
+    }
     return jwtDecode(accessToken);
   }
 }

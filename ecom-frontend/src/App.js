@@ -16,9 +16,11 @@ function App() {
   const [context, setContext] = useState(() => {
     const storedCurrency = sessionStorage.getItem('currency');
     const storedCountry = sessionStorage.getItem('country');
-    // Check both sessionStorage and localStorage for ping credentials
+    // Check both sessionStorage and localStorage for ping credentials (token or backend-login user info)
     const pingToken = sessionStorage.getItem('ping_access_token') || localStorage.getItem('ping_access_token');
     const pingUserStr = sessionStorage.getItem('ping_user_info') || localStorage.getItem('ping_user_info');
+    const pingEmail = localStorage.getItem('ping_email');
+    const isLoggedIn = !!pingToken || !!pingUserStr || !!pingEmail;
 
     const defaultContext = {
       currency: storedCurrency || 'USD',
@@ -29,8 +31,8 @@ function App() {
       storeName: sessionStorage.getItem('storeName'),
       customerGroupId: sessionStorage.getItem('customerGroupId'),
       customerGroupName: sessionStorage.getItem('customerGroupName'),
-      loggedIn: !!pingToken,
-      authType: pingToken ? 'ping' : null,
+      loggedIn: isLoggedIn,
+      authType: isLoggedIn ? 'ping' : null,
       accessToken: pingToken || null,
       userInfo: pingUserStr ? JSON.parse(pingUserStr) : null,
       locale: sessionStorage.getItem('locale') || 'en-US'
